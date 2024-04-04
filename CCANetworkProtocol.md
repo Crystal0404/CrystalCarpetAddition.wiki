@@ -43,4 +43,53 @@ It's only in Chinese...
 ```
 **如果填写错误, 可能会造成游戏无法启动**
 
-施工中...
+## 回调接口
+(如果你不是开发者, 快跑, 这里有龙)
+
+如果你坚持留了下来, 那我们继续
+
+`CCANetworkProtocol`提供了一个回调接口`GetClientModMap`可供其它mod来获取玩家加入游戏时的客户端mod列表
+
+要想使用它, 你需要先实现CCA的接口并重写其中的方法
+
+*示例:*
+```java
+...
+import crystal0404.crystalcarpetaddition.api.CCANetorkProtocol.GetClientModMap;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayNetworkHandler;
+import net.minecraft.server.network.ServerPlayerEntity;
+
+import java.util.HashMap;
+
+public class getClientMod implements GetClientModMap {
+    @Override
+    public void getMod(MinecraftServer server, ServerPlayerEntity player, ServerPlayNetworkHandler handler, HashMap<String, String> modMap) {
+        // Do sth
+    }
+}
+```
+然后你需要注册它, 让CCA知道这个接口的存在
+
+你需要服务端入口点(即实现了`DedicatedServerModInitializer`接口重写的方法)调用`CCANetworkProtocolAPI.register()`来注册你的接口
+
+*示例:*
+```java
+...
+import crystal0404.crystalcarpetaddition.api.CCANetorkProtocol.CCANetworkProtocolAPI;
+import net.fabricmc.api.DedicatedServerModInitializer;
+
+public class server implements DedicatedServerModInitializer {
+    @Override
+    public void onInitializeServer() {
+        CCANetworkProtocolAPI.register(new getClientMod());
+    }
+}
+```
+(记得在`fabric.mod.json`里注册你的服务端入口点)
+
+*一个mod只需注册1次, 不要重复注册, 否则可能会导致OOM*
+
+现在只要开启了`CCANetworkProtocol`并且客户端也安装了CCA和fabric-api, 玩家加入游戏时这个接口就会被调用, `modMap`是一些键值对, 键是`modId`, 值是mod的版本.
+
+除此之外, CCA其它的方法和接口均不是对外公开的, 不要去调用它们.
