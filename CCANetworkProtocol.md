@@ -88,7 +88,7 @@ public class server implements DedicatedServerModInitializer {
 ```
 (记得在`fabric.mod.json`里注册你的服务端入口点)
 
-*一个mod只需注册1次, 不要重复注册, 否则可能会导致OOM*
+**一个mod只需注册1次, 不要重复注册, 否则可能会导致OOM**
 
 现在只要开启了`CCANetworkProtocol`并且客户端也安装了CCA和fabric-api, 玩家加入游戏时这个接口就会被调用, `modMap`是一些键值对, 键是`modId`, 值是mod的版本.
 
