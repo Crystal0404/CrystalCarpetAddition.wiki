@@ -1,4 +1,124 @@
 # Rule list
+### MagicBox
+Control whether [CastSuppressor(CCESuppressor)](https://www.bilibili.com/read/cv24323749) is available
+
+- Categories: ```MC Tweaks```
+- Type: ```Boolean```
+- Default value: Minecraft >= 1.20.2 ```false```  Minecraft < 1.20.2 ```true```
+- Options: ```false``` ```true```
+- Validators: Strict(Case-insensitive)
+
+### CEnderPearlChunkLoading
+The enderPearlChunkLoading function of [Carpet-Extra](https://github.com/gnembon/carpet-extra) is not working, it is an alternative
+
+C has no special meaning, only for differentiation
+
+**Carpet-Extra used my fix, so I removed it in 1.20.4 and above**
+
+- Categories: ```MC Tweaks```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
+
+
+### ItemShadowing
+Use the ItemStack code in section 1.16.5, You can watch this video for its purpose.
+
+[Click on me to jump to the video](https://youtu.be/mTeYwq7HaEA)
+
+Note: I don't know how to translate this sentence. If you have any questions, please refer to the [Chinese README](https://github.com/Crystal0404/CrystalCarpetAddition) :(
+
+- Categories: ```MC Tweaks```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
+
+
+### CCANetworkProtocol
+
+Used to get client mod information and some other features (Mod blacklist), it has an interface for other mods to use. [Use documentation](https://github.com/Crystal0404/CrystalCarpetAddition/wiki/CCANetworkProtocol)
+
+Version 1.20.4 and above will work fine
+
+Version 1.19.4 has a bug working with Velocity etc, which is caused by fabric-api and I won't fix it for now.
+
+**If something goes wrong, try deleting the profile and restarting**
+
+- Categories: ```Network```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
+
+### ComparatorIgnoresStateUpdatesFromBelow
+
+When this option is turned on, the comparator ignores state updates from below
+(Means that opening the trap gate will not destroy the comparator)
+
+- Categories: ```MC Tweaks```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
+
+
+### NoBatSpawn
+
+Makes bats no longer spawn.
+
+- Categories: ```MC Tweaks```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
+
+
+### EndermanCannotPickUpBlocksInNether
+
+Protect your nether terrain from being destroyed by Enderman and prevent a large number of Endermen from not despawning after picking up blocks.
+
+- Categories: ```MC Tweaks```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
+
+
+### ShulkerBoxPowerOutputExpansion
+
+Modify the output logic of the comparator detection ShulkerBox
+
+The number of inventory occupied is the number output!
+
+- Categories: ```CreativeTools```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
+
+
+### ShulkerBoxPowerOutputExpansionColour
+
+Specifies the color of the ShulkerBox in effect for the Shulker Box Power Output Expansion(Pink by default).
+
+- Categories: ```CreativeTools```
+- Type: ```enum```
+- Default value: ```pink```
+- Options: It's too much, I'm too lazy to write XD
+- Validators: Strict(Case-insensitive)
+
+
+### RevertOldVersionRaid
+
+I can't afford to lose my money printing machine
+
+- Categories: ```MC Tweaks```
+- Type: ```Boolean```
+- Default value: ```false```
+- Options: ```flase``` ```true```
+- Validators: Strict(Case-insensitive)
 
 # 规则列表
 
@@ -58,11 +178,11 @@ C没有特殊含义, 只为和Carpet-Extra的功能作区分
 - 验证器: 严格(不区分大小写)
 
 
-### 比较器可"浮空"放置(ComparatorCanPlaceAboveAir)
+### 比较器忽略来自下方的状态更新(ComparatorIgnoresStateUpdatesFromBelow)
 
 *注: 只有Minecraft1.20.4以上有这个功能*
 
-把比较器掉落为物品的行为修改到与1.20.1一致(打开活版门不会让比较器掉落为物品)
+开启此选项后, 比较器会忽略来自下方的状态更新(意味着开启活板门不会破坏比较器)
 
 - 分类: ```MC修改```
 - 类型: ```布尔值```
@@ -114,4 +234,15 @@ C没有特殊含义, 只为和Carpet-Extra的功能作区分
 - 类型: ```枚举```
 - 默认值: ```pink```
 - 参考值: 略
+- 验证器: 严格(不区分大小写)
+
+
+### 恢复旧版袭击(RevertOldVersionRaid)
+
+我不能失去我的印钞机
+
+- 分类: ```MC修改```
+- 类型: ```布尔值```
+- 默认值: ```false```
+- 参考值: ```flase``` ```true```
 - 验证器: 严格(不区分大小写)
