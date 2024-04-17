@@ -1,3 +1,0 @@
-Sorry, the page has not been completed yet...
-
-You can use translation software to view Chinese wikis
